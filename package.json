@@ -1,0 +1,13 @@
+{
+  "name": "pitfall-jungle",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pitfall: Jungle Relic - a modern-graphics Pitfall-inspired browser game, deployable to Cloudflare Workers.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-worker.mjs",
+    "check": "npm run build && node scripts/verify.mjs",
+    "dev": "python3 -m http.server 8080 --directory public",
+    "deploy": "npm run build && npx wrangler deploy"
+  }
+}

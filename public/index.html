@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1410" />
+  <meta name="description" content="Pitfall: Jungle Relic — a modern-graphics, Pitfall-inspired jungle adventure that runs in any browser." />
+  <title>Pitfall: Jungle Relic</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23143d24'/%3E%3Ccircle cx='44' cy='18' r='9' fill='%23ffd36a'/%3E%3Cpath d='M6 50 L24 22 L34 38 L42 28 L58 50 Z' fill='%233f8a3a'/%3E%3Crect x='6' y='50' width='52' height='8' fill='%236b4a2a'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game" aria-label="Pitfall: Jungle Relic game canvas"></canvas>
+
+    <div class="top-buttons">
+      <button id="music" class="icon-btn" title="Toggle music" aria-label="Toggle music">♪</button>
+      <button id="mute" class="icon-btn" title="Mute (M)" aria-label="Mute">🔊</button>
+    </div>
+
+    <section id="title" class="overlay">
+      <div class="panel title-panel">
+        <p class="eyebrow">A jungle adventure</p>
+        <h1>PITFALL<span>JUNGLE RELIC</span></h1>
+        <p class="tagline">Swing across crocodile pools, brave the torch-lit caverns, and recover every lost treasure before the sun sets on your 20 minutes.</p>
+        <button id="start-btn" class="btn primary">Start Adventure</button>
+        <div class="controls-grid">
+          <div><b>Move</b><span>Left / Right or A / D</span></div>
+          <div><b>Jump</b><span>Space, Up or W</span></div>
+          <div><b>Climb</b><span>Down / S down, Up / W up ladders</span></div>
+          <div><b>Vine</b><span>Jump to grab, jump again to leap off</span></div>
+          <div><b>Pause</b><span>P or Esc</span></div>
+          <div><b>Restart / Mute</b><span>R / M</span></div>
+        </div>
+        <p class="tips">Closed crocodile jaws are safe to stand on — open jaws are deadly. Tar and quicksand can be escaped with a quick jump. Holes drop you into the caverns, where travel is 3× faster.</p>
+        <p class="high">High Score <strong id="title-high">0</strong></p>
+      </div>
+    </section>
+
+    <section id="pause" class="overlay hidden">
+      <div class="panel">
+        <h2>Paused</h2>
+        <button id="resume-btn" class="btn primary">Resume</button>
+        <button id="restart-btn" class="btn">Restart</button>
+        <button id="pause-quit" class="btn">Title Screen</button>
+      </div>
+    </section>
+
+    <section id="end" class="overlay hidden">
+      <div class="panel">
+        <h2 id="end-title">GAME OVER</h2>
+        <p id="end-sub" class="tagline"></p>
+        <div class="stats">
+          <div><span>Final Score</span><strong id="end-score">0</strong></div>
+          <div><span>Treasures</span><strong id="end-treasure">0 / 16</strong></div>
+          <div><span>Time Bonus</span><strong id="end-bonus">—</strong></div>
+          <div><span>Screens Found</span><strong id="end-screens">0 / 24</strong></div>
+          <div><span>High Score</span><strong id="end-high">0</strong></div>
+        </div>
+        <button id="again-btn" class="btn primary">Play Again</button>
+      </div>
+    </section>
+
+    <div id="touch" class="touch hidden" aria-hidden="false">
+      <div class="touch-left">
+        <button id="t-left" class="tbtn">◀</button>
+        <button id="t-right" class="tbtn">▶</button>
+      </div>
+      <div class="touch-right">
+        <button id="t-up" class="tbtn small">▲</button>
+        <button id="t-down" class="tbtn small">▼</button>
+        <button id="t-jump" class="tbtn jump">JUMP</button>
+      </div>
+      <button id="t-pause" class="tbtn pause">II</button>
+    </div>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
